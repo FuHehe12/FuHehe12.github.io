@@ -9,6 +9,13 @@
   <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/night/night.css' | relative_url }}">
   <script defer src="{{ '/assets/night/night.js' | relative_url }}"></script>
+  {% assign umami = site.analytics.umami %}
+  {% if jekyll.environment == 'production' and umami.id and umami.domain %}
+  <script defer src="{{ umami.domain | escape }}/script.js"
+    data-website-id="{{ umami.id | escape }}"
+    data-domains="{{ site.url | split: '://' | last | split: '/' | first | escape }}"
+    data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
+  {% endif %}
   {% if site.pwa.enabled and site.pwa.cache.enabled and jekyll.environment == 'production' %}
   <link rel="manifest" href="{{ '/assets/img/favicons/site.webmanifest' | relative_url }}">
   <script>

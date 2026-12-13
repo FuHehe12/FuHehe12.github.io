@@ -59,8 +59,8 @@ analytics:
   goatcounter:
     id: # fill in your GoatCounter ID
   umami:
-    id: # fill in your Umami ID
-    domain: # fill in your Umami domain
+    id: e1f84095-a5a1-47ce-ac95-4ac4d1a7257b
+    domain: https://cloud.umami.is
   matomo:
     id: # fill in your Matomo ID
     domain: # fill in your Matomo domain
