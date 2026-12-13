@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091727">
+  {% seo %}
+  <link rel="icon" href="{{ '/assets/night/star.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/night/night.css' | relative_url }}">
+  <script defer src="{{ '/assets/night/night.js' | relative_url }}"></script>
+  {% if site.pwa.enabled and site.pwa.cache.enabled and jekyll.environment == 'production' %}
+  <link rel="manifest" href="{{ '/assets/img/favicons/site.webmanifest' | relative_url }}">
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('{{ "/sw.min.js" | relative_url }}').then(registration => {
+        const activate = () => registration.waiting?.postMessage('SKIP_WAITING');
+        activate();
+        registration.addEventListener('updatefound', () => {
+          registration.installing?.addEventListener('statechange', activate);
+        });
+      }).catch(error => console.warn('离线缓存未启用', error));
+    }
+  </script>
+  {% endif %}
+</head>
+<body>
+<div id="site">
+  <header>
+    <div class="bar">
+      <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/night/star.svg' | relative_url }}" width="43" height="43" alt="">{{ site.social.name }}</a>
+      <nav aria-label="站点导航">
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>首页</a>
+        <a href="{{ '/archives/' | relative_url }}"{% if page.url == '/archives/' %} aria-current="page"{% endif %}>归档</a>
+        <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>关于</a>
+        <button id="search" aria-label="搜索文章" title="搜索文章" aria-haspopup="dialog" hidden>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="{% if page.layout == 'post' %}detail{% elsif page.layout == 'home' %}home{% else %}sub{% endif %}">{{ content }}</main>
+  <footer>© {{ site.time | date: '%Y' }} {{ site.social.name }}
+    <nav aria-label="更多链接">
+      <a href="{{ '/categories/' | relative_url }}">分类</a>
+      <a href="{{ '/tags/' | relative_url }}">标签</a>
+      <a href="{{ '/feed.xml' | relative_url }}">订阅</a>
+    </nav>
+  </footer>
+</div>
+<dialog aria-label="搜索文章" data-index="{{ '/assets/js/data/search.json' | relative_url }}">
+  <form class="find" method="dialog">
+    <input type="search" placeholder="搜索文章" aria-label="搜索文章" autocomplete="off">
+    <button type="button" aria-label="关闭搜索">×</button>
+  </form>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+</body>
+</html>

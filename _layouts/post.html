@@ -1,0 +1,53 @@
+---
+layout: default
+---
+<article>
+  <div class="opener">
+    <div>
+      <a class="back" href="{{ '/' | relative_url }}">{% include arrow.html %}首页</a>
+      <h1>{{ page.title | escape | replace_first: '：', '：<br>' }}</h1>
+      <div class="meta">{{ site.social.name }}
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>
+      </div>
+    </div>
+    {% if page.image %}
+      <a class="scope" href="{{ page.image.path | default: page.image | relative_url }}" aria-label="查看完整题图">{% include night-scope.html post=page %}</a>
+    {% endif %}
+  </div>
+  <div class="reading">
+    <div class="tools" hidden>
+      <div class="adjust">
+        <button aria-label="缩小字号" id="smaller">A−</button>
+        <button aria-label="放大字号" id="larger">A+</button>
+        {% if page.toc %}<button id="directory" class="toc-toggle" aria-controls="toc" aria-expanded="false" hidden>目录</button>{% endif %}
+        <button id="top" aria-label="回到页首"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></button>
+      </div>
+      <nav id="toc" class="toc" aria-label="文章目录"></nav>
+    </div>
+    <div class="prose">{{ content }}</div>
+  </div>
+  <div class="topics">
+    {% for category in page.categories %}
+      {% assign slug = category | slugify %}
+      <a href="{{ '/categories/' | append: slug | append: '/' | relative_url }}">{{ category | escape }}</a>
+    {% endfor %}
+    {% for tag in page.tags %}
+      {% assign slug = tag | slugify %}
+      <a href="{{ '/tags/' | append: slug | append: '/' | relative_url }}">#{{ tag | escape }}</a>
+    {% endfor %}
+  </div>
+</article>
+{% if page.previous %}{% include night-row.html post=page.previous %}{% endif %}
+{% if page.next %}{% include night-row.html post=page.next %}{% endif %}
+{% if page.comments and site.comments.provider == 'giscus' %}
+  {% assign cfg = site.comments.giscus %}
+  <section id="comments" aria-label="评论">
+    <script src="https://giscus.app/client.js"
+      data-repo="{{ cfg.repo }}" data-repo-id="{{ cfg.repo_id }}"
+      data-category="{{ cfg.category }}" data-category-id="{{ cfg.category_id }}"
+      data-mapping="{{ cfg.mapping }}" data-strict="{{ cfg.strict }}"
+      data-reactions-enabled="{{ cfg.reactions_enabled }}" data-emit-metadata="0"
+      data-input-position="{{ cfg.input_position }}" data-theme="dark_dimmed"
+      data-lang="{{ cfg.lang }}" data-loading="lazy" crossorigin="anonymous" async></script>
+  </section>
+{% endif %}

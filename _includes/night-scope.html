@@ -1,0 +1,3 @@
+{% assign image = include.post.image %}
+<img class="orbit" alt="" src="{{ '/assets/night/sky.svg' | relative_url }}">
+<span><img class="cover" src="{{ image.path | default: image | relative_url }}" alt="{{ image.alt | default: include.post.title | escape }}"></span>

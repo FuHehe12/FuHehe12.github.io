@@ -1,0 +1,5 @@
+<a class="row" href="{{ include.post.url | relative_url }}">
+  <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: '%Y.%m.%d' }}</time>
+  <strong>{{ include.post.title | escape }}</strong>
+  {% include arrow.html %}
+</a>

@@ -1,0 +1,9 @@
+---
+layout: page
+---
+{% for post in site.posts %}
+  {% assign year = post.date | date: '%Y' %}
+  {% if year != previous_year %}<h2>{{ year }}</h2>{% endif %}
+  {% assign previous_year = year %}
+  {% include night-row.html post=post %}
+{% endfor %}

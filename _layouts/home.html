@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{% assign entries = paginator.posts | default: site.posts %}
+{% for post in entries %}
+  {% if forloop.first and post.image and paginator.page == 1 %}
+    <div class="sky">
+      <div class="intro">
+        <div class="meta">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+          {% if post.categories.size > 0 %}<span>{{ post.categories | last | escape }}</span>{% endif %}
+        </div>
+        {% assign parts = post.title | split: '：' %}
+        <h1><a href="{{ post.url | relative_url }}">{% if parts.size == 2 %}{{ parts.first | escape }}：<span class="subtitle">{{ parts.last | escape }}</span>{% else %}{{ post.title | escape }}{% endif %}</a></h1>
+        <p>{{ post.description | default: post.excerpt | strip_html | strip | truncate: 110 | escape }}</p>
+        <a class="read" href="{{ post.url | relative_url }}">阅读全文 {% include arrow.html %}</a>
+      </div>
+      <a class="scope" aria-label="{{ post.title | escape }}" href="{{ post.url | relative_url }}">{% include night-scope.html post=post %}</a>
+    </div>
+  {% else %}
+    {% include night-row.html post=post %}
+  {% endif %}
+{% endfor %}
+{% if paginator.total_pages > 1 %}
+<nav class="pages" aria-label="文章翻页">
+  {% if paginator.previous_page %}<a href="{{ paginator.previous_page_path | relative_url }}">上一页</a>{% endif %}
+  <span>{{ paginator.page }} / {{ paginator.total_pages }}</span>
+  {% if paginator.next_page %}<a href="{{ paginator.next_page_path | relative_url }}">下一页</a>{% endif %}
+</nav>
+{% endif %}

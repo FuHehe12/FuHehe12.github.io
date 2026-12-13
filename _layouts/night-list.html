@@ -1,0 +1,15 @@
+---
+layout: page
+---
+{% if page.posts %}
+  {% for post in page.posts %}{% include night-row.html post=post %}{% endfor %}
+{% else %}
+  {% assign groups = site[page.group] | sort %}
+  {% for group in groups %}
+    {% assign slug = group.first | slugify %}
+    <a class="row" href="{{ page.url | append: slug | append: '/' | relative_url }}">
+      <strong>{{ group.first | escape }}</strong><span>{{ group.last.size }} 篇</span>
+      {% include arrow.html %}
+    </a>
+  {% endfor %}
+{% endif %}
